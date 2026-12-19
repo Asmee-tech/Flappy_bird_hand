@@ -40,18 +40,18 @@ def detect_gesture(hand_landmarks):
 
 # gaming variables
 gscroll = 0
-scrspe = 5
+scrspe = 8
 fly = False
 gameo = False
 pipegap = 160
-pifreq = 2000
+pifreq = 3000
 score = 0
 pipepass = False
 lastpigen = pygame.time.get_ticks()-pifreq
 
 # images
 bgload = pygame.image.load("Bg_Flappy.png")
-groload = pygame.image.load("ground.png")
+groload = pygame.image.load("Flappy_floor.png")
 resload = pygame.image.load("restart.png")
 
 def text(txt,font,txtcol,x,y):
@@ -75,7 +75,7 @@ class bird(pygame.sprite.Sprite):
         self.countingbirds=0
 
         for i in range(1,4):
-            birdload=pygame.image.load(f"bird{i}.png")
+            birdload=pygame.image.load(f"Bird{i}.png")
             self.birdimgs.append(birdload)
 
         self.image=self.birdimgs[self.index]
@@ -101,21 +101,19 @@ class bird(pygame.sprite.Sprite):
             if not open_palm:
                 self.clicked=False
                     
-            flapcooldown=5
-            self.countingbirds+=1
-            if self.countingbirds>flapcooldown:
-                self.countingbirds=0
-                self.index=(self.index+1)%3
+        flapcooldown=5
+        self.countingbirds+=1
+        if self.countingbirds>flapcooldown:
+            self.countingbirds=0
+            self.index=(self.index+1)%3
 
-            self.image=pygame.transform.rotate(self.birdimgs[self.index],self.vertspe*-5)
-        else:
-            self.image=pygame.transform.rotate(self.birdimgs[self.index],-90)
-
+        self.image=pygame.transform.rotate(self.birdimgs[self.index],self.vertspe*-5)
+       
 # ---------------- PIPE ----------------
 class pipe(pygame.sprite.Sprite):
     def __init__(self,x,y,pos):
         super().__init__()
-        self.image=pygame.image.load("pipe.png")
+        self.image=pygame.image.load("Pipe.png")
         self.rect=self.image.get_rect()
 
         if pos==1:
